@@ -5,7 +5,7 @@ LOG_FILE="$(dirname "$0")/system.log"
 echo "Starting Arch System Watch... Press Ctrl+C to stop."
 
 while true; do
-    TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
+    TIMESTAMP=$(date "+Date : %d-%m-%Y - Time :  %H:%M:%S")
     CPU_LOAD=$(awk '{print $1}' /proc/loadavg)
     MEM_USED=$(free -m | awk '/Mem:/ {print $3}')
     MEM_TOTAL=$(free -m | awk '/Mem:/ {print $2}')
