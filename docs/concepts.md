@@ -1,5 +1,3 @@
-cat << 'EOF' > docs/concepts.md
-# Core Concepts - Day 1 (Linux & Git Basics)
 
 ## 1. Lệnh `chmod +x` (Cấp phép cho file được chạy)
 Trên Linux, một file mới tạo ra mặc định chỉ giống như một **tờ giấy nháp** (chỉ dùng để đọc hoặc viết chữ lên), hệ điều hành không coi nó là một phần mềm. Lệnh `chmod +x` (change mode + execute) giống như việc bạn đóng dấu **"Cho phép khởi chạy"** lên file đó, biến một file văn bản bình thường thành một chương trình có thể thực thi được.
