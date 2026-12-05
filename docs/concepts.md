@@ -25,3 +25,14 @@ date "+Date: %d/%m/%Y - Time: %H:%M:%S"
   * `%M`: Minute
   * `%S`: Second
 * **Static text:** The regular text inside `" "` (like `Date:` and `- Time:`) stays static and does not change whenever we run the `date` command.
+
+## Running Scripts in the Background with `systemd`
+
+Instead of keeping a terminal window open and running `./monitor.sh` manually every time I turn on my laptop, I use `systemd` to run it in the background. You can think of `systemd` as a **24/7 manager** inside Linux that watches over background programs and brings them back to life if they crash.
+
+* **The `.service` file:** This is the instruction sheet I give to `systemd`. It has three main parts:
+  * `[Unit]`: A short note describing what this background task does.
+  * `[Service]`: Tells Linux which script to run (`ExecStart`), to automatically restart it if it stops or gets killed (`Restart=always`), and to wait 3 seconds before restarting (`RestartSec=3`).
+  * `[Install]`: Tells the system to start this service automatically whenever I log in.
+* **Absolute Paths (`/`):** Unlike my terminal, `systemd` does not know which folder I am currently standing in. That is why `./monitor.sh` fails—I have to give it the full path starting from the root folder (`/home/bombiarch/...`).
+* **`daemon-reload`:** Every time I edit a `.service` file, I have to run `systemctl --user daemon-reload` so `systemd` refreshes its memory and reads the updated instructions.
