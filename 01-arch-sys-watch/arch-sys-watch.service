@@ -1,0 +1,10 @@
+[Unit]
+Description=Arch Linux Resource Monitor
+
+[Service]
+ExecStart=/home/bombiarch/projects/cs-infra-foundations/01-arch-sys-watch/monitor.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

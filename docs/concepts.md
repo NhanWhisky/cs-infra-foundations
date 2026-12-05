@@ -36,3 +36,9 @@ Instead of keeping a terminal window open and running `./monitor.sh` manually ev
   * `[Install]`: Tells the system to start this service automatically whenever I log in.
 * **Absolute Paths (`/`):** Unlike my terminal, `systemd` does not know which folder I am currently standing in. That is why `./monitor.sh` fails—I have to give it the full path starting from the root folder (`/home/bombiarch/...`).
 * **`daemon-reload`:** Every time I edit a `.service` file, I have to run `systemctl --user daemon-reload` so `systemd` refreshes its memory and reads the updated instructions.
+
+## Integer Math, Conditions, and Process Tracking in Bash
+
+* **Integer Math `$(( ... ))`:** Bash treats everything as plain text by default. Wrapping numbers inside `$(( ... ))` tells Bash to do math. Since Bash only handles whole numbers (no decimals), I multiply `MEM_USED` by `100` before dividing by `MEM_TOTAL` so the percentage does not round down to `0`.
+* **If-Else Checks (`if [ ... ]`):** To make the script smart enough to warn me, I compare `MEM_PCT` against `80` using `-ge` (greater than or equal). If it hits the limit, the label switches from `OK` to `WARNING`.
+* **Finding the Heaviest App (`ps`):** `ps -eo comm,%mem --sort=-%mem` lists every running program with just its name (`comm`) and RAM share (`%mem`), sorted from highest to lowest (`-`). `awk 'NR==2'` grabs the second line because the first line is just the column header.
